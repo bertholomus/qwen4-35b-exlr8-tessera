@@ -16,7 +16,9 @@ Then copy the command for your hardware. The first start downloads the weights. 
 | Hardware | Recipe | KV tokens | Sessions | Needs tesserax |
 |---|---|---|---|---|
 | 1x DGX Spark, 128 GB | [Qwen4-35B-A3B k4](dgx-spark-1x/) | 4,194,304 fp8 | 16 | 0.8.20 or newer |
+| 1x DGX Spark, 128 GB | [Qwen4-35B-A3B BF16 (MXFP8)](dgx-spark-1x-bf16/) | 3,145,728 fp8 | 16 | 0.8.20 or newer |
 | 2x DGX Spark, 256 GB | [Qwen4-35B-A3B k4](dgx-spark-2x/) | 6,291,456 fp8 | 16 | 0.8.20 or newer |
+| 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B BF16 (MXFP8)](rtx-pro-6000-1x-bf16/) | 4,194,304 fp8 | 16 | 0.8.20 or newer |
 
 **1x DGX Spark, 128 GB: Qwen4-35B-A3B k4**
 
@@ -26,11 +28,27 @@ tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#940
 
 Tested: 2026-12-22 with tesserax 0.8.19, then a short check on 0.8.20. 16 sessions ran for 50 minutes: 629 requests finished with no errors, and at least 31.4 GiB of memory stayed free.
 
+**1x DGX Spark, 128 GB: Qwen4-35B-A3B BF16 (MXFP8)**
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#f3ef82747928f90013f317ee95a630b0cc87c4fe serve
+```
+
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 667 requests finished with no errors, and at least 27.5 GiB of memory stayed free.
+
 **2x DGX Spark, 256 GB: Qwen4-35B-A3B k4**
 
 Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md) for the commands. The recipe is `git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#d4caf41739998d60e15680b416af8a2992f02e6c`.
 
 Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 1,044 requests finished with no errors, and at least 51 GiB of memory stayed free on each Spark.
+
+**1x RTX PRO 6000, 96 GB: Qwen4-35B-A3B BF16 (MXFP8)**
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#afcae81d3d8a2392447214f3f72fdcd8c84b04bb serve
+```
+
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
 <!-- recipes:end -->
 
 More setups are being tested and will be added here when they pass.
