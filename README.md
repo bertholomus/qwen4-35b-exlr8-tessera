@@ -78,8 +78,6 @@ tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#afc
 Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
 <!-- recipes:end -->
 
-More setups are being tested and will be added here when they pass.
-
 ## More
 
 - EXLR8 weights: [kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4](https://huggingface.co/kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4)
