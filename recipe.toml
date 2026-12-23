@@ -1,11 +1,11 @@
-# title: Qwen4-35B-A3B k4
+# title: Qwen4-35B-A3B k6
 # hardware: 1x DGX Spark, 128 GB
 # min_tesserax: 0.8.20
-# tested: 2026-12-22 with tesserax 0.8.19, then a short check on 0.8.20. 16 sessions ran for 50 minutes: 629 requests finished with no errors, and at least 31.4 GiB of memory stayed free.
+# tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 50 minutes: 660 requests finished with no errors, and at least 22.8 GiB of memory stayed free.
 # weights: kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@d6134ef5
 # drafter: kindlingai/Qwen4-35B-A3B-DFlash2-exlr8-k4@ec4c13c2
 name = "qwen4-35b-a3b-exlr8-gb10x1"
-about = "Qwen4-35B-A3B EXLR8 v2 k4 + DFlash2 on 1x DGX Spark (128 GB) with 4,194,304 pooled FP8 KV (16 slots, 1M context)"
+about = "Qwen4-35B-A3B EXLR8 v2 k6 + DFlash2 on 1x DGX Spark (128 GB) with 4,194,304 pooled FP8 KV (16 slots, 1M context)"
 
 [weights]
 hf = "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@d6134ef55ec96d81ea226208105d63dbee8b08f8"
@@ -18,7 +18,7 @@ barred = ["fast_qsa_cert"]
 [serve]
 task = "generate"
 served_model_name = "qwen4-35b-a3b"
-manifest = "k4"
+manifest = "k6"
 kv_dtype = "fp8"
 max_model_len = 1048576
 kv_cache_tokens = 4194304
