@@ -17,9 +17,9 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 | 2x DGX Spark, 256 GB | [Qwen4-35B-A3B k4](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k4) | **226.4** | **571.8** (8 sessions) | **7,646** (32K) | 1M | 6,291,456 fp8 |
 | Mac Studio, 256 GB | [Qwen4-35B-A3B k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7** (8 sessions) | **4,163** (32K) | 1M | 2,097,152 bf16 |
 | 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B k6](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k6) | **430.9** | **955.0** (8 sessions) | **12,760** (32K) | 1M | 4,980,736 fp8 |
+| 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-bf16-mxfp8) | **426.3** | **877.4** (8 sessions) | **18,669** (32K) | 1M | 4,194,304 fp8 |
 | 1x DGX Spark, 128 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | – | – | – | 1M | 3,145,728 fp8 |
 | Mac Studio, 256 GB | [Qwen4-35B-A3B BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | – | – | – | 1M | 2,097,152 bf16 |
-| 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-bf16-mxfp8) | – | – | – | 1M | 4,194,304 fp8 |
 
 Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card. A dash means not measured yet.
 <!-- speeds:end -->
@@ -81,6 +81,18 @@ Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 se
 
 **[Recipe and full results](rtx-pro-6000-1x/)**
 
+### 1x RTX PRO 6000, 96 GB: Qwen4-35B-A3B BF16 (MXFP8)
+
+[![Qwen4-35B-A3B BF16 (MXFP8) on 1x RTX PRO 6000, 96 GB: 426.3 tok/s for one session, 877.4 tok/s in total for 8 sessions, 18,669 tok/s prefill, 1M tokens of context](docs/cards/rtx-pro-6000-1x-bf16.svg)](rtx-pro-6000-1x-bf16/)
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#dc13a0a865116dc19fbefd881acdc8a0ba174a4c serve
+```
+
+Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
+
+**[Recipe and full results](rtx-pro-6000-1x-bf16/)**
+
 ### 1x DGX Spark, 128 GB: Qwen4-35B-A3B BF16 (MXFP8)
 
 Speed is not measured on this setup yet.
@@ -104,18 +116,6 @@ tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#da5
 Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 44 minutes: 648 requests finished with no errors, and at least 49% of memory stayed free.
 
 **[Recipe and full results](mac-studio-256gb-bf16/)**
-
-### 1x RTX PRO 6000, 96 GB: Qwen4-35B-A3B BF16 (MXFP8)
-
-Speed is not measured on this setup yet.
-
-```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#28d0c2be6f5a4b2fdd4006deae4e21daebc88796 serve
-```
-
-Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
-
-**[Recipe and full results](rtx-pro-6000-1x-bf16/)**
 <!-- recipes:end -->
 
 ## Connect your app
