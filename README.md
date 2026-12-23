@@ -19,6 +19,7 @@ Then copy the command for your hardware. The first start downloads the weights. 
 | 1x DGX Spark, 128 GB | [Qwen4-35B-A3B BF16 (MXFP8)](dgx-spark-1x-bf16/) | 3,145,728 fp8 | 16 | 0.8.20 or newer |
 | 2x DGX Spark, 256 GB | [Qwen4-35B-A3B k4](dgx-spark-2x/) | 6,291,456 fp8 | 16 | 0.8.20 or newer |
 | Mac Studio, 256 GB | [Qwen4-35B-A3B k4](mac-studio-256gb/) | 2,097,152 bf16 | 8 | 0.8.20 or newer |
+| Mac Studio, 256 GB | [Qwen4-35B-A3B BF16](mac-studio-256gb-bf16/) | 2,097,152 bf16 | 8 | 0.8.20 or newer |
 | 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B k6](rtx-pro-6000-1x/) | 4,980,736 fp8 | 16 | 0.8.20 or newer |
 | 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B BF16 (MXFP8)](rtx-pro-6000-1x-bf16/) | 4,194,304 fp8 | 16 | 0.8.20 or newer |
 
@@ -51,6 +52,14 @@ tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#068
 ```
 
 Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 minutes: 591 requests finished with no errors, and at least 67% of memory stayed free.
+
+**Mac Studio, 256 GB: Qwen4-35B-A3B BF16**
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#da509bf450dc862a9a97999f773b66318772b2b9 serve
+```
+
+Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 44 minutes: 648 requests finished with no errors, and at least 49% of memory stayed free.
 
 **1x RTX PRO 6000, 96 GB: Qwen4-35B-A3B k6**
 
