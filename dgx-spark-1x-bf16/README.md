@@ -32,7 +32,7 @@ One DGX Spark, tesserax 0.8.20, 2026-12-23, with this recipe. One-session number
 
 - 667 requests finished with no errors, after reading 24.3 million prompt tokens.
 - All 42 picture tests passed.
-- The lowest free memory was 27.5 GiB, and it did not keep falling.
+- The lowest free memory was 27.5 GiB. It stayed near 32 GiB for most of the test, then fell by about 4 GiB while the last prompts of about 200K tokens finished.
 - The longest wait for an answer was about 48 minutes. Six of the longest prompts waited more than 30 minutes while all 16 sessions were busy.
 
 The test loaded the weights from Qwen's own repo. The recipe uses kindlingai's copy of it, which has the same files.

@@ -4,7 +4,7 @@ Runs Qwen4-35B-A3B EXLR8 v2 k6 with 4,980,736 tokens of FP8 KV shared by up to 1
 
 ## Run it
 
-You need one RTX PRO 6000 (96 GB), about 120 GB of free disk, the NVIDIA CUDA toolkit, and tesserax 0.8.20 or newer. tesserax compiles its GPU code with the toolkit and does not start without it.
+You need one RTX PRO 6000 (96 GB), about 80 GB of free disk, the NVIDIA CUDA toolkit, and tesserax 0.8.20 or newer. tesserax compiles its GPU code with the toolkit and does not start without it.
 
 The main [README](https://github.com/bertholomus/qwen4-35b-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
 
@@ -12,7 +12,7 @@ The main [README](https://github.com/bertholomus/qwen4-35b-exlr8-tessera#readme)
 tesserax --recipe ./rtx-pro-6000-1x serve
 ```
 
-The first start downloads the pinned EXLR8 k6 weights and the DFlash2 drafter. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+The first start downloads about 70 GB: the pinned EXLR8 k6 weights and the DFlash2 drafter. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
 ## Measured speed
 
