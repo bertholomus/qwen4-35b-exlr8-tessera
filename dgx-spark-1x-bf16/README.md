@@ -14,6 +14,18 @@ tesserax --recipe ./dgx-spark-1x-bf16 serve
 
 The first start downloads about 114 GB of weights ([kindlingai's copy](https://huggingface.co/kindlingai/Qwen4-35B-A3B) of the official repo) and the DFlash2 drafter. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
+## Measured speed
+
+One DGX Spark, tesserax 0.8.20, 2026-12-23, with this recipe. One-session numbers are the median of 5 runs.
+
+| Test | Result |
+|---|---|
+| One session, code | 117.2 tok/s |
+| One session, prose | 68.9 tok/s |
+| One session, structured output | 183.0 tok/s |
+| 1 / 2 / 4 / 8 sessions, total | 85.6 / 140.7 / 184.1 / 248.1 tok/s |
+| Reading an 8K / 32K / 128K prompt | 4,259 / 4,559 / 4,370 tok/s |
+
 ## Load test
 
 16 sessions ran at once for 51 minutes on tesserax 0.8.20 with short, 8K, 32K and 128K prompts (up to 210K tokens) and pictures.
