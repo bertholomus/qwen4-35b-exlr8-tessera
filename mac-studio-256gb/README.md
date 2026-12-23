@@ -14,6 +14,18 @@ tesserax --recipe ./mac-studio-256gb serve
 
 The first start downloads about 62 GB: the pinned EXLR8 weights and the DFlash2 drafter. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
+## Measured speed
+
+M5 Ultra, tesserax 0.8.20, 2026-12-23, with this recipe and low reasoning effort. One-session numbers are the median of 5 runs.
+
+| Test | Result |
+|---|---|
+| One session, code | 265.5 tok/s |
+| One session, prose | 151.7 tok/s |
+| One session, structured output | 397.5 tok/s |
+| 1 / 2 / 4 / 8 sessions, total | 220.6 / 228.4 / 244.9 / 312.7 tok/s |
+| Reading an 8K / 32K / 128K prompt | 4,193 / 4,163 / 4,275 tok/s |
+
 ## Load test
 
 8 sessions ran at once for 43 minutes on a Mac Studio (M5 Ultra, 256 GB) with tesserax 0.8.20. They used short, 8K, 32K and 128K prompts (up to 200K tokens) and pictures.
@@ -22,8 +34,6 @@ The first start downloads about 62 GB: the pinned EXLR8 weights and the DFlash2 
 - The KV memory filled up to its full 2,097,152 tokens. After that, free memory stayed level at 67%.
 - The longest wait for an answer was about 8 minutes, with all 8 sessions busy.
 - All 38 picture tests passed.
-
-We have not measured the speed of a single session on this setup yet.
 
 ## Lookups in very long prompts
 

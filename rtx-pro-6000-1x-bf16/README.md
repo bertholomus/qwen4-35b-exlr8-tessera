@@ -16,7 +16,7 @@ The first start downloads about 114 GB of weights ([kindlingai's copy](https://h
 
 ## Load test
 
-16 sessions ran at once for 41 minutes on tesserax 0.8.20 with short, 8K, 32K and 128K prompts (up to 210K tokens) and pictures.
+16 sessions ran at once for 41 minutes on an RTX PRO 6000 Blackwell Server Edition (Google Colab) with tesserax 0.8.20. We have not run this load test on a Max-Q or Workstation card. It used short, 8K, 32K and 128K prompts (up to 210K tokens) and pictures.
 
 - 2,575 requests finished with no errors, after reading 105.7 million prompt tokens.
 - All 106 picture tests passed.

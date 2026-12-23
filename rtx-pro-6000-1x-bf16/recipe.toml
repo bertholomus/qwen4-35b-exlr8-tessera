@@ -1,7 +1,7 @@
 # title: Qwen4-35B-A3B BF16 (MXFP8)
 # hardware: 1x RTX PRO 6000, 96 GB
 # min_tesserax: 0.8.20
-# tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
+# tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
 name = "qwen4-35b-a3b-bf16-pro6000"
 about = "Qwen4-35B-A3B official BF16 (repacked to MXFP8) + DFlash2 on 1x RTX PRO 6000 (96 GB) with 4,194,304 pooled FP8 KV (16 slots, 1M context)"
 
