@@ -1,6 +1,12 @@
 # Qwen4-35B-A3B recipes for Tessera
 
-Recipes by Bertholomus AI for running Qwen4-35B-A3B with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
+<!-- banner:start -->
+![Qwen4-35B-A3B recipes for Tessera](docs/banner.svg)
+<!-- banner:end -->
+
+Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kindlingai/tessera). Each recipe pins its weights to one commit and states its KV size, so it runs the same way every time.
+
+**[Speed](#measured-speed) · [Run it](#run-a-recipe) · [Connect your app](#connect-your-app) · [Answer quality](#answer-quality) · [The weights](#the-weights) · [License](#license)**
 
 ## Measured speed
 
@@ -26,7 +32,7 @@ Install tesserax 0.8.20 or newer. If `tesserax --version` shows an older one:
 npm install -g @kindlingai/tessera@0.8.20
 ```
 
-Then copy the command for your hardware below. The first start downloads the weights. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+Then copy the command for your hardware. The first start downloads the weights. Keep them on a local SSD, because Qwen4 reads its embedding tables from disk while it answers. A network drive makes it much slower.
 
 <!-- recipes:start -->
 ### 1x DGX Spark, 128 GB: Qwen4-35B-A3B k4
@@ -37,7 +43,7 @@ Then copy the command for your hardware below. The first start downloads the wei
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#9406b287e2f89a9b269bd9f7b96aa6ca61376432 serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-22 with tesserax 0.8.19, then a short check on 0.8.20. 16 sessions ran for 50 minutes: 629 requests finished with no errors, and at least 31.4 GiB of memory stayed free.
+Tested: 2026-12-22 with tesserax 0.8.19, then a short check on 0.8.20. 16 sessions ran for 50 minutes: 629 requests finished with no errors, and at least 31.4 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x/)**
 
@@ -47,7 +53,7 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-22 with tesserax 0.8.19, then a 
 
 Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#fb7e69ccbe44bb17721f9a52e1976d9c65d7265a`.
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 1,044 requests finished with no errors, and at least 51 GiB of memory stayed free on each Spark.
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 1,044 requests finished with no errors, and at least 51 GiB of memory stayed free on each Spark.
 
 **[Recipe and full results](dgx-spark-2x/)**
 
@@ -59,7 +65,7 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sess
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#3d8a34ca7a3816e00a0bd679924c1ed5e16c9e7f serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 minutes: 591 requests finished with no errors, and at least 67% of memory stayed free.
+Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 minutes: 591 requests finished with no errors, and at least 67% of memory stayed free.
 
 **[Recipe and full results](mac-studio-256gb/)**
 
@@ -71,7 +77,7 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#e3cb675eceed9ae92bea52328016e1c820326567 serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 43 minutes: 1,926 requests finished with no errors, and at least 4.0 GiB of GPU memory stayed free.
+Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 43 minutes: 1,926 requests finished with no errors, and at least 4.0 GiB of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x/)**
 
@@ -83,7 +89,7 @@ Speed is not measured on this setup yet.
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#f3ef82747928f90013f317ee95a630b0cc87c4fe serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 667 requests finished with no errors, and at least 27.5 GiB of memory stayed free.
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 667 requests finished with no errors, and at least 27.5 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x-bf16/)**
 
@@ -95,7 +101,7 @@ Speed is not measured on this setup yet.
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#da509bf450dc862a9a97999f773b66318772b2b9 serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 44 minutes: 648 requests finished with no errors, and at least 49% of memory stayed free.
+Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 44 minutes: 648 requests finished with no errors, and at least 49% of memory stayed free.
 
 **[Recipe and full results](mac-studio-256gb-bf16/)**
 
@@ -107,22 +113,59 @@ Speed is not measured on this setup yet.
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#28d0c2be6f5a4b2fdd4006deae4e21daebc88796 serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
+Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x-bf16/)**
 <!-- recipes:end -->
 
+## Connect your app
+
+Any app that speaks the OpenAI API works. Start the recipe with `--host 0.0.0.0 --port 8000`, then use `http://<your-machine>:8000/v1` as the address and `qwen4-35b-a3b` as the model name.
+
+```bash
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"model": "qwen4-35b-a3b", "messages": [{"role": "user", "content": "Write a haiku about winter."}]}'
+```
+
+<!-- quality:start -->
+## Answer quality
+
+### BusinessMark
+
+[![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
+
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Here k4 and the original BF16 weights solved the same number of jobs.
+<!-- quality:end -->
+
+<!-- weights:start -->
+## The weights
+
+[![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/qwen4/)
+
+| Weights | Used on | Bits per weight | Loaded size | Overall | Code | Agent work | Long text | Reasoning | Prose |
+|---|---|---|---|---|---|---|---|---|---|
+| **EXLR8 k4** | DGX Spark, Mac Studio | 4.58 | 57 GiB | **96.3%** | 97.1% | 87.4% | 97.6% | 98.4% | 97.9% |
+| **EXLR8 k6** | RTX PRO 6000 | 6.42 | 64 GiB | **97.5%** | 98.4% | 91.2% | 98.5% | 98.8% | 98.6% |
+
+[QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
+
+**Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.
+
+**Which one to pick.** k4 is the small, fast choice. k6 needs 7.5 GiB more and helps most in agent work. The BF16 recipes load the original weights: at full BF16 on the Mac Studio, and converted to MXFP8 on the Spark and the RTX PRO 6000. QuantMark has no score for the MXFP8 version.
+
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight.
+<!-- weights:end -->
+
 ## Links
 
 - Every recipe and its numbers: [bertholomus.com/recipes](https://bertholomus.com/recipes/)
-- The engine: [kindlingai/tessera](https://github.com/kindlingai/tessera)
-- Help: [Kindling AI Discord](https://discord.gg/8EAvYPV2rE)
 - EXLR8 weights: [kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4](https://huggingface.co/kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4)
 - BF16 weights: [kindlingai/Qwen4-35B-A3B](https://huggingface.co/kindlingai/Qwen4-35B-A3B), a copy of the official [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B)
 - Drafter: [kindlingai/Qwen4-35B-A3B-DFlash2-exlr8-k4](https://huggingface.co/kindlingai/Qwen4-35B-A3B-DFlash2-exlr8-k4)
+- Help: [Kindling AI Discord](https://discord.gg/8EAvYPV2rE)
 - To change a recipe, clone this repo, edit its `recipe.toml`, and run `tesserax --recipe ./<folder> serve`.
 
 ## License
 
-- Recipe files: Apache-2.0
-- Model weights and drafter: Apache-2.0
+Recipe files, model weights and drafter are all Apache-2.0.
