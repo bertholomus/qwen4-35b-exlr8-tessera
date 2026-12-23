@@ -16,7 +16,7 @@ The first start downloads the pinned EXLR8 k6 weights and the DFlash2 drafter. A
 
 ## Load test
 
-16 sessions ran at once for 43 minutes on tesserax 0.8.20 with short, 8K, 32K and 128K prompts (up to 210K tokens) and pictures.
+16 sessions ran at once for 43 minutes on an RTX PRO 6000 Blackwell Server Edition (Google Colab) with tesserax 0.8.20. We have not run this load test on a Max-Q or Workstation card. It used short, 8K, 32K and 128K prompts (up to 210K tokens) and pictures.
 
 - 1,926 requests finished with no errors, after reading 79.6 million prompt tokens.
 - All 87 picture tests passed.
