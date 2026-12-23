@@ -9,8 +9,8 @@ Recipes by Bertholomus AI for running Qwen4-35B-A3B with [Tessera](https://githu
 |---|---|---|---|---|---|---|
 | 1x DGX Spark, 128 GB | [Qwen4-35B-A3B k4](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k4) | **147.6** | **386.2** (8 sessions) | **3,625** (32K) | 1M | 4,194,304 fp8 |
 | 2x DGX Spark, 256 GB | [Qwen4-35B-A3B k4](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k4) | **226.4** | **571.8** (8 sessions) | **7,646** (32K) | 1M | 6,291,456 fp8 |
+| Mac Studio, 256 GB | [Qwen4-35B-A3B k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7** (8 sessions) | **4,163** (32K) | 1M | 2,097,152 bf16 |
 | 1x DGX Spark, 128 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | – | – | – | 1M | 3,145,728 fp8 |
-| Mac Studio, 256 GB | [Qwen4-35B-A3B k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | – | – | – | 1M | 2,097,152 bf16 |
 | Mac Studio, 256 GB | [Qwen4-35B-A3B BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | – | – | – | 1M | 2,097,152 bf16 |
 | 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B k6](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k6) | – | – | – | 1M | 4,980,736 fp8 |
 | 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-bf16-mxfp8) | – | – | – | 1M | 4,194,304 fp8 |
@@ -51,6 +51,18 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sess
 
 **[Recipe and full results](dgx-spark-2x/)**
 
+### Mac Studio, 256 GB: Qwen4-35B-A3B k4
+
+[![Qwen4-35B-A3B k4 on Mac Studio, 256 GB: 265.5 tok/s for one session, 312.7 tok/s in total for 8 sessions, 4,163 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#3d8a34ca7a3816e00a0bd679924c1ed5e16c9e7f serve
+```
+
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 minutes: 591 requests finished with no errors, and at least 67% of memory stayed free.
+
+**[Recipe and full results](mac-studio-256gb/)**
+
 ### 1x DGX Spark, 128 GB: Qwen4-35B-A3B BF16 (MXFP8)
 
 Speed is not measured on this setup yet.
@@ -62,18 +74,6 @@ tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#f3e
 Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 667 requests finished with no errors, and at least 27.5 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x-bf16/)**
-
-### Mac Studio, 256 GB: Qwen4-35B-A3B k4
-
-Speed is not measured on this setup yet.
-
-```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#068c2ddde024bf86ad8f8c25c0f276481b16f7ea serve
-```
-
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 minutes: 591 requests finished with no errors, and at least 67% of memory stayed free.
-
-**[Recipe and full results](mac-studio-256gb/)**
 
 ### Mac Studio, 256 GB: Qwen4-35B-A3B BF16
 
@@ -92,10 +92,10 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 
 Speed is not measured on this setup yet.
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#d3aec2375ccbfbfa2a821c26df12fb7fda05a6d6 serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#aff860220820abcab1630149d30cb5e79b94d11c serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 43 minutes: 1,926 requests finished with no errors, and at least 4.0 GiB of GPU memory stayed free.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 43 minutes: 1,926 requests finished with no errors, and at least 4.0 GiB of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x/)**
 
@@ -104,10 +104,10 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sess
 Speed is not measured on this setup yet.
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#afcae81d3d8a2392447214f3f72fdcd8c84b04bb serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#28d0c2be6f5a4b2fdd4006deae4e21daebc88796 serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x-bf16/)**
 <!-- recipes:end -->
