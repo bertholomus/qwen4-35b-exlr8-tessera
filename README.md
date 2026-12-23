@@ -13,7 +13,7 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 <!-- speeds:start -->
 | Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x DGX Spark, 128 GB | [Qwen4-35B-A3B k4](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k4) | **147.6** | **386.2** (8 sessions) | **3,625** (32K) | 1M | 4,194,304 fp8 |
+| 1x DGX Spark, 128 GB | [Qwen4-35B-A3B k6](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k6) | **120.6** | **315.5** (8 sessions) | **4,103** (32K) | 1M | 4,194,304 fp8 |
 | 1x DGX Spark, 128 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1** (8 sessions) | **4,559** (32K) | 1M | 3,145,728 fp8 |
 | 2x DGX Spark, 256 GB | [Qwen4-35B-A3B k4](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k4) | **226.4** | **571.8** (8 sessions) | **7,646** (32K) | 1M | 6,291,456 fp8 |
 | Mac Studio, 256 GB | [Qwen4-35B-A3B k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7** (8 sessions) | **4,163** (32K) | 1M | 2,097,152 bf16 |
@@ -35,15 +35,15 @@ npm install -g @kindlingai/tessera@0.8.20
 Then copy the command for your hardware. The first start downloads the weights. Keep them on a local SSD, because Qwen4 reads its embedding tables from disk while it answers. A network drive makes it much slower.
 
 <!-- recipes:start -->
-### 1x DGX Spark, 128 GB: Qwen4-35B-A3B k4
+### 1x DGX Spark, 128 GB: Qwen4-35B-A3B k6
 
-[![Qwen4-35B-A3B k4 on 1x DGX Spark, 128 GB: 147.6 tok/s for one session, 386.2 tok/s in total for 8 sessions, 3,625 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
+[![Qwen4-35B-A3B k6 on 1x DGX Spark, 128 GB: 120.6 tok/s for one session, 315.5 tok/s in total for 8 sessions, 4,103 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#9406b287e2f89a9b269bd9f7b96aa6ca61376432 serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#cbf0ee88cab5aa6a6556dd62903c3662e3cdb8f3 serve
 ```
 
-Tested: 2026-12-22 with tesserax 0.8.19, then a short check on 0.8.20. 16 sessions ran for 50 minutes: 629 requests finished with no errors, and at least 31.4 GiB of memory stayed free.
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 50 minutes: 660 requests finished with no errors, and at least 22.8 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x/)**
 
@@ -151,16 +151,16 @@ curl http://localhost:8000/v1/chat/completions \
 
 | Weights | Used on | Bits per weight | Loaded size | Overall | Code | Agent work | Long text | Reasoning | Prose |
 |---|---|---|---|---|---|---|---|---|---|
-| **EXLR8 k4** | DGX Spark, Mac Studio | 4.58 | 57 GiB | **96.3%** | 97.1% | 87.4% | 97.6% | 98.4% | 97.9% |
-| **EXLR8 k6** | RTX PRO 6000 | 6.42 | 64 GiB | **97.5%** | 98.4% | 91.2% | 98.5% | 98.8% | 98.6% |
+| **EXLR8 k4** | 2x DGX Spark, Mac Studio | 4.58 | 57 GiB | **96.3%** | 97.1% | 87.4% | 97.6% | 98.4% | 97.9% |
+| **EXLR8 k6** | 1x DGX Spark, RTX PRO 6000 | 6.42 | 64 GiB | **97.5%** | 98.4% | 91.2% | 98.5% | 98.8% | 98.6% |
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
 
 **Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.
 
-**Which one to pick.** k4 is the small, fast choice. k6 needs 7.5 GiB more and helps most in agent work. The BF16 recipes load the original weights: at full BF16 on the Mac Studio, and converted to MXFP8 on the Spark and the RTX PRO 6000. QuantMark has no score for the MXFP8 version.
+**Which one to pick.** k6 stays closer to the original model, most of all in agent work. It needs 7.5 GiB more than k4. The BF16 recipes load the original weights: at full BF16 on the Mac Studio, and converted to MXFP8 on the Spark and the RTX PRO 6000. QuantMark has no score for the MXFP8 version.
 
-**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight.
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and k6 means 6.
 <!-- weights:end -->
 
 ## Links
