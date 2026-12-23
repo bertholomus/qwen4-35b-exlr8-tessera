@@ -40,7 +40,7 @@ Then copy the command for your hardware. The first start downloads the weights. 
 [![Qwen4-35B-A3B k6 on 1x DGX Spark, 128 GB: 120.6 tok/s for one session, 315.5 tok/s in total for 8 sessions, 4,103 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#cbf0ee88cab5aa6a6556dd62903c3662e3cdb8f3 serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#3643ede6c4ca7bdc1efcc68d98602017c5571936 serve
 ```
 
 Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 50 minutes: 660 requests finished with no errors, and at least 22.8 GiB of memory stayed free.
