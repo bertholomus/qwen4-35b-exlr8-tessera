@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B k4 on two DGX Sparks
 
-Runs Qwen4-35B-A3B EXLR8 v2 k4 split across two DGX Sparks with 6,291,456 tokens of FP8 KV shared by up to 16 sessions, up to 1M tokens of context per session, and the DFlash2 speculative drafter. It reads pictures too.
+Runs Qwen4-35B-A3B EXLR8 v2 k4 split across two DGX Sparks, with the DFlash2 speculative drafter. Up to 16 sessions share 6,291,456 tokens of FP8 KV, and each can use up to 1M tokens of context. It reads pictures too.
 
 ## Run it
 

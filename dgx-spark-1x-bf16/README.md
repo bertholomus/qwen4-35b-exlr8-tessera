@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B BF16 (MXFP8) on one DGX Spark
 
-Runs the official Qwen4-35B-A3B BF16 weights (converted to MXFP8 while loading) with 3,145,728 tokens of FP8 KV shared by up to 16 sessions, up to 1M tokens of context per session, and the DFlash2 speculative drafter. It reads pictures too.
+Runs the official Qwen4-35B-A3B BF16 weights, converted to MXFP8 while loading, with the DFlash2 speculative drafter. Up to 16 sessions share 3,145,728 tokens of FP8 KV, and each can use up to 1M tokens of context. It reads pictures too.
 
 ## Run it
 
