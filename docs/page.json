@@ -33,11 +33,11 @@
  ],
  "realmark": [
   {
-   "title": "EXLR8 k4",
+   "title": "EXLR8 k6",
    "hardware": "1x DGX Spark",
-   "score": 2093.1,
+   "score": 1977.6,
    "grade": "B",
-   "how": "Our run with k4, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, the model got stuck in a loop and the test stopped."
+   "how": "Our run, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
   }
  ]
 }
