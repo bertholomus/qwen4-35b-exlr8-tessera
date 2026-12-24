@@ -4,12 +4,12 @@
  "weights": [
   {
    "title": "EXLR8 k4",
-   "on": "2x DGX Spark, Mac Studio",
+   "on": "Mac Studio",
    "quantmark": "qwen4-exlr8-v2-k4"
   },
   {
    "title": "EXLR8 k6",
-   "on": "1x DGX Spark, RTX PRO 6000",
+   "on": "1x and 2x DGX Spark, RTX PRO 6000",
    "quantmark": "qwen4-exlr8-v2-k6"
   }
  ],
