@@ -22,7 +22,7 @@ tesserax --recipe ./dgx-spark-2x serve \
 
 `--verbs` names the network devices to use, each with its GID index. These are the values from our test. Yours may differ: `ibv_devices` lists the names and `show_gids` lists the indexes.
 
-To run it without a clone, replace `./dgx-spark-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/qwen4-35b-exlr8-tessera#readme). The first start downloads about 70 GB on each Spark. Add `--host 0.0.0.0` to the command on the first Spark to reach the server from other machines.
+To run it without a clone, replace `./dgx-spark-2x` with the `git+https://...` address in the main [README](https://github.com/bertholomus/qwen4-35b-exlr8-tessera#readme). The first start downloads about 70 GB on each Spark. It then builds GPU code, which took more than 30 minutes on Sparks that had never run this recipe. Later starts take about 5 minutes. Add `--host 0.0.0.0` to the command on the first Spark to reach the server from other machines.
 
 ## Measured speed
 

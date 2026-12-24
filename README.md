@@ -34,6 +34,8 @@ npm install -g @kindlingai/tessera@0.8.20
 
 Then copy the command for your hardware. The first start downloads the weights. Keep them on a local SSD, because Qwen4 reads its embedding tables from disk while it answers. A network drive makes it much slower.
 
+The first start also builds GPU code for your machine, and this can take a while. On two DGX Sparks that had never run the k6 recipe, the server was still not ready 30 minutes after the download. The next start took 5 minutes, because the finished code is kept in `~/.cache/tessera/kernels`.
+
 <!-- recipes:start -->
 ### 1x DGX Spark, 128 GB: Qwen4-35B-A3B k6
 
