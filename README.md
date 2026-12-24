@@ -160,7 +160,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 **Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.
 
-**Which one to pick.** k6 stays closer to the original model, most of all in agent work. It needs 7.5 GiB more than k4. The BF16 recipes load the original weights: at full BF16 on the Mac Studio, and converted to MXFP8 on the Spark and the RTX PRO 6000. QuantMark has no score for the MXFP8 version.
+**Which one to pick.** k6 stays closer to the original model, most of all in agent work. It needs 7.5 GiB more than k4. The Mac Studio recipe uses k4 because tesserax 0.8.20 has no fast Mac kernel for the k6 experts: in our test, a prompt of 2,436 tokens took 69 seconds to read with k6 and 0.7 seconds with k4. The BF16 recipes load the original weights: at full BF16 on the Mac Studio, and converted to MXFP8 on the Spark and the RTX PRO 6000. QuantMark has no score for the MXFP8 version.
 
 **What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and k6 means 6.
 <!-- weights:end -->
