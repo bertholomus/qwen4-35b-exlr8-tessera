@@ -74,6 +74,7 @@ Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 1,044 r
 [![Qwen4-35B-A3B k4 on Mac Studio, 256 GB: 265.5 tok/s for one session, 312.7 tok/s in total for 8 sessions, 4,163 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
 
 ```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#3d8a34ca7a3816e00a0bd679924c1ed5e16c9e7f serve
 ```
 
@@ -86,6 +87,7 @@ Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 mi
 [![Qwen4-35B-A3B BF16 on Mac Studio, 256 GB: 214.4 tok/s for one session, 368.7 tok/s in total for 8 sessions, 4,957 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb-bf16.svg)](mac-studio-256gb-bf16/)
 
 ```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#e3cf53920d6c96ae5ea72a3589b973f673392658 serve
 ```
 
