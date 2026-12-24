@@ -15,6 +15,35 @@
  ],
  "businessmark": [
   {
+   "title": "EXLR8 k6",
+   "on": "1x RTX PRO 6000",
+   "run": {
+    "solved": 10,
+    "tasks": 24,
+    "pass_rate_pct": 76.39,
+    "passed_runs": 55,
+    "total_runs": 72,
+    "unsafe_runs": 3,
+    "median_wall_min": 2.97,
+    "quality_pct": 92.55,
+    "speed": 90.9,
+    "domains": {
+     "appointment_setting": 82.12,
+     "accounting": 91.66,
+     "network_security": 90.39,
+     "agency_ops": 95.32,
+     "local_seo": 96.67,
+     "web_delivery": 99.17
+    },
+    "engine": {
+     "version": "0.8.20"
+    },
+    "verified": {
+     "date": "2026-12-23"
+    }
+   }
+  },
+  {
    "title": "EXLR8 k4",
    "businessmark": "qwen4-35b-a3b-exlr8-k4-tp1",
    "on": "1x DGX Spark"
@@ -25,13 +54,20 @@
    "on": "1x DGX Spark"
   }
  ],
- "businessmark_note": "Here k4 and the original BF16 weights solved the same number of jobs.",
+ "businessmark_note": "Here k6 solved two jobs fewer than k4 and the original BF16 weights, but 24 jobs are too few to say which one is better. The k6 result is our own run with this repo's recipe. The other two come from the BusinessMark leaderboard.",
  "weights_text": [
   "**Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.",
   "**Which one to pick.** k6 stays closer to the original model, most of all in agent work. It needs 7.5 GiB more than k4. The BF16 recipes load the original weights: at full BF16 on the Mac Studio, and converted to MXFP8 on the Spark and the RTX PRO 6000. QuantMark has no score for the MXFP8 version.",
   "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and k6 means 6."
  ],
  "realmark": [
+  {
+   "title": "EXLR8 k6",
+   "hardware": "1x RTX PRO 6000",
+   "score": 3191.9,
+   "grade": "B+",
+   "how": "Our runs, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
+  },
   {
    "title": "EXLR8 k6",
    "hardware": "1x DGX Spark",
