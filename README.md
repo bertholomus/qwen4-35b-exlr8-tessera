@@ -15,7 +15,7 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 |---|---|---|---|---|---|---|
 | 1x DGX Spark, 128 GB | [Qwen4-35B-A3B k6](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k6) | **120.6** | **315.5** (8 sessions) | **4,103** (32K) | 1M | 4,194,304 fp8 |
 | 1x DGX Spark, 128 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1** (8 sessions) | **4,559** (32K) | 1M | 3,145,728 fp8 |
-| 2x DGX Spark, 256 GB | [Qwen4-35B-A3B k4](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k4) | **226.4** | **571.8** (8 sessions) | **7,646** (32K) | 1M | 6,291,456 fp8 |
+| 2x DGX Spark, 256 GB | [Qwen4-35B-A3B k6](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k6) | **200.4** | **476.8** (8 sessions) | **7,049** (32K) | 1M | 6,291,456 fp8 |
 | Mac Studio, 256 GB | [Qwen4-35B-A3B k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7** (8 sessions) | **4,163** (32K) | 1M | 2,097,152 bf16 |
 | Mac Studio, 256 GB | [Qwen4-35B-A3B BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | **214.4** | **368.7** (8 sessions) | **4,957** (32K) | 1M | 2,097,152 bf16 |
 | 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B k6](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k6) | **430.9** | **955.0** (8 sessions) | **12,760** (32K) | 1M | 4,980,736 fp8 |
@@ -59,13 +59,13 @@ Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 667 req
 
 **[Recipe and full results](dgx-spark-1x-bf16/)**
 
-### 2x DGX Spark, 256 GB: Qwen4-35B-A3B k4
+### 2x DGX Spark, 256 GB: Qwen4-35B-A3B k6
 
-[![Qwen4-35B-A3B k4 on 2x DGX Spark, 256 GB: 226.4 tok/s for one session, 571.8 tok/s in total for 8 sessions, 7,646 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
+[![Qwen4-35B-A3B k6 on 2x DGX Spark, 256 GB: 200.4 tok/s for one session, 476.8 tok/s in total for 8 sessions, 7,049 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
 
-Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#fb7e69ccbe44bb17721f9a52e1976d9c65d7265a`.
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#194f519abf238264a020f6c40117d9737daafecf`.
 
-Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 1,044 requests finished with no errors, and at least 51 GiB of memory stayed free on each Spark.
+Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 982 requests finished with no errors, and at least 47.4 GiB of memory stayed free on each Spark.
 
 **[Recipe and full results](dgx-spark-2x/)**
 
@@ -153,8 +153,8 @@ curl http://localhost:8000/v1/chat/completions \
 
 | Weights | Used on | Bits per weight | Loaded size | Overall | Code | Agent work | Long text | Reasoning | Prose |
 |---|---|---|---|---|---|---|---|---|---|
-| **EXLR8 k4** | 2x DGX Spark, Mac Studio | 4.58 | 57 GiB | **96.3%** | 97.1% | 87.4% | 97.6% | 98.4% | 97.9% |
-| **EXLR8 k6** | 1x DGX Spark, RTX PRO 6000 | 6.42 | 64 GiB | **97.5%** | 98.4% | 91.2% | 98.5% | 98.8% | 98.6% |
+| **EXLR8 k4** | Mac Studio | 4.58 | 57 GiB | **96.3%** | 97.1% | 87.4% | 97.6% | 98.4% | 97.9% |
+| **EXLR8 k6** | 1x and 2x DGX Spark, RTX PRO 6000 | 6.42 | 64 GiB | **97.5%** | 98.4% | 91.2% | 98.5% | 98.8% | 98.6% |
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
 
