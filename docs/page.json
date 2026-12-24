@@ -77,6 +77,13 @@
   },
   {
    "title": "EXLR8 k6",
+   "hardware": "2x DGX Spark",
+   "score": 2441.8,
+   "grade": "B+",
+   "how": "Our runs, 2026-12-23, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
+  },
+  {
+   "title": "EXLR8 k6",
    "hardware": "1x DGX Spark",
    "score": 1977.6,
    "grade": "B",
