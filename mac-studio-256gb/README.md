@@ -9,8 +9,11 @@ You need a Mac Studio with 256 GB of memory, about 70 GB of free disk, and tesse
 The main [README](https://github.com/bertholomus/qwen4-35b-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
 
 ```bash
+ulimit -n 10240
 tesserax --recipe ./mac-studio-256gb serve
 ```
+
+The first line matters on a Mac. macOS lets a Terminal window open 256 files at a time, and this model needs more. Without it, tesserax stops with "Too many open files".
 
 The first start downloads about 62 GB: the pinned EXLR8 weights and the DFlash2 drafter. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
