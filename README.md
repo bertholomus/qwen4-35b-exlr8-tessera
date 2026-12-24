@@ -11,17 +11,17 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1 session | Many sessions | Prefill | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | 8<br>sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x DGX Spark, 128 GB | [Qwen4-35B-A3B k6](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k6) | **120.6** | **315.5** (8 sessions) | **4,103** (32K) | 1M | 4,194,304 fp8 |
-| 1x DGX Spark, 128 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1** (8 sessions) | **4,559** (32K) | 1M | 3,145,728 fp8 |
-| 2x DGX Spark, 256 GB | [Qwen4-35B-A3B k6](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k6) | **200.4** | **476.8** (8 sessions) | **7,049** (32K) | 1M | 6,291,456 fp8 |
-| Mac Studio, 256 GB | [Qwen4-35B-A3B k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7** (8 sessions) | **4,163** (32K) | 1M | 2,097,152 bf16 |
-| Mac Studio, 256 GB | [Qwen4-35B-A3B BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | **214.4** | **368.7** (8 sessions) | **4,957** (32K) | 1M | 2,097,152 bf16 |
-| 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B k6](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k6) | **430.9** | **955.0** (8 sessions) | **12,760** (32K) | 1M | 4,980,736 fp8 |
-| 1x RTX PRO 6000, 96 GB | [Qwen4-35B-A3B BF16 (MXFP8)](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-bf16-mxfp8) | **426.3** | **877.4** (8 sessions) | **18,669** (32K) | 1M | 4,194,304 fp8 |
+| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [k6](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k6) | **120.6** | **315.5** | **4,103** | 1M | 4,194,304&nbsp;fp8 |
+| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1** | **4,559** | 1M | 3,145,728&nbsp;fp8 |
+| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [k6](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k6) | **200.4** | **476.8** | **7,049** | 1M | 6,291,456&nbsp;fp8 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7** | **4,163** | 1M | 2,097,152&nbsp;bf16 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | **214.4** | **368.7** | **4,957** | 1M | 2,097,152&nbsp;bf16 |
+| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [k6](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k6) | **430.9** | **955.0** | **12,760** | 1M | 4,980,736&nbsp;fp8 |
+| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [BF16 (MXFP8)](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-bf16-mxfp8) | **426.3** | **877.4** | **18,669** | 1M | 4,194,304&nbsp;fp8 |
 
-Speeds are tok/s. One session writes code; many sessions are the total of all of them; prefill is reading a new prompt. How each one was measured is on its card.
+Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
 
 ## Run a recipe
@@ -153,10 +153,17 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/qwen4/)
 
-| Weights | Used on | Bits per weight | Loaded size | Overall | Code | Agent work | Long text | Reasoning | Prose |
-|---|---|---|---|---|---|---|---|---|---|
-| **EXLR8 k4** | Mac Studio | 4.58 | 57 GiB | **96.3%** | 97.1% | 87.4% | 97.6% | 98.4% | 97.9% |
-| **EXLR8 k6** | 1x and 2x DGX Spark, RTX PRO 6000 | 6.42 | 64 GiB | **97.5%** | 98.4% | 91.2% | 98.5% | 98.8% | 98.6% |
+| Weights | EXLR8 k4 | EXLR8 k6 |
+| --- | --- | --- |
+| Used on | Mac Studio | 1x and 2x DGX Spark, RTX PRO 6000 |
+| Bits per weight | 4.58 | 6.42 |
+| Loaded size | 57 GiB | 64 GiB |
+| **Fidelity** | **96.3%** | **97.5%** |
+| in code | 97.1% | 98.4% |
+| in agent work | 87.4% | 91.2% |
+| in long text | 97.6% | 98.5% |
+| in reasoning | 98.4% | 98.8% |
+| in prose | 97.9% | 98.6% |
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
 
