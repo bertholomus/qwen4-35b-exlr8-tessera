@@ -42,7 +42,7 @@ The first start also builds GPU code for your machine, and this can take a while
 [![Qwen4-35B-A3B k6 on 1x DGX Spark, 128 GB: 120.6 tok/s for one session, 315.5 tok/s in total for 8 sessions, 4,103 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#29bd663f4e3bdaf1ebb4619e0ea5be440251a23a serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#58091ac33c7d654c7f18e9f8b9a6a263aeaf3cd8 serve
 ```
 
 Tested: 2026-12-24 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 660 requests finished with no errors, and at least 23.9 GiB of memory stayed free.
