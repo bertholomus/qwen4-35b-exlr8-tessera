@@ -66,42 +66,42 @@
    "hardware": "1x RTX PRO 6000",
    "score": 3345.2,
    "grade": "B",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
   },
   {
    "title": "EXLR8 k6",
    "hardware": "1x RTX PRO 6000",
    "score": 3191.9,
    "grade": "B+",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
   },
   {
    "title": "BF16 (MXFP8)",
    "hardware": "Mac Studio",
    "score": 2476.3,
    "grade": "B+",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
   },
   {
    "title": "EXLR8 k6",
    "hardware": "2x DGX Spark",
    "score": 2441.8,
    "grade": "B+",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
   },
   {
    "title": "EXLR8 k6",
    "hardware": "1x DGX Spark",
    "score": 1977.6,
    "grade": "B",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
   },
   {
    "title": "BF16 (MXFP8)",
    "hardware": "1x DGX Spark",
    "score": 1922.1,
    "grade": "B-",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped."
+   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
   }
  ]
 }
