@@ -16,7 +16,7 @@ The first start downloads about 70 GB: the pinned EXLR8 weights and the DFlash2 
 
 ## Measured speed
 
-1x DGX Spark, tesserax 0.8.20, 2026-12-23, low reasoning effort. This recipe then read prompts in blocks of 4,096 tokens. It now reads them in order, in blocks of 2,048 (see below), which was about as fast. One-session numbers are the median of 5 runs. In 2 of the 5 code runs the model used all 8,192 allowed tokens on thinking and never reached the answer. Those two ran at 119.3 and 117.4 tok/s.
+1x DGX Spark, tesserax 0.8.20, 2026-12-23, low reasoning effort. This recipe then read prompts in blocks of 4,096 tokens. It now reads them in order, in blocks of 2,048, which was about as fast. One-session numbers are the median of 5 runs. In 2 of the 5 code runs the model used all 8,192 allowed tokens on thinking and never reached the answer. Those two ran at 119.3 and 117.4 tok/s.
 
 | Test | Result |
 |---|---|
