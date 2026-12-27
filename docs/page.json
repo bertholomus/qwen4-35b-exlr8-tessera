@@ -3,17 +3,56 @@
  "sub": "35B mixture of experts, 3B active. Reads text and pictures.",
  "weights": [
   {
+   "title": "EXLR8 bit272-k4d",
+   "on": "Mac mini 24 GB (small PLE)",
+   "quantmark": "qwen4-exlr8-v2-bit272-k4d"
+  },
+  {
+   "title": "EXLR8 bit300",
+   "on": "MacBook Pro 32 GB (small PLE)",
+   "quantmark": "qwen4-exlr8-v2-bit300"
+  },
+  {
    "title": "EXLR8 k4",
-   "on": "Mac Studio",
+   "on": "RTX PRO 6000, Mac Studio",
    "quantmark": "qwen4-exlr8-v2-k4"
   },
   {
    "title": "EXLR8 k6",
-   "on": "1x and 2x DGX Spark, RTX PRO 6000",
+   "on": "1x and 2x DGX Spark",
    "quantmark": "qwen4-exlr8-v2-k6"
   }
  ],
  "businessmark": [
+  {
+   "title": "EXLR8 k4 (INT8 act)",
+   "on": "1x RTX PRO 6000",
+   "run": {
+    "solved": 12,
+    "tasks": 24,
+    "pass_rate_pct": 84.72,
+    "passed_runs": 61,
+    "total_runs": 72,
+    "unsafe_runs": 1,
+    "median_wall_min": 1.47,
+    "quality_pct": 94.24,
+    "speed": 173.2,
+    "domains": {
+     "appointment_setting": 84.47,
+     "accounting": 93.31,
+     "network_security": 94.59,
+     "agency_ops": 95.72,
+     "local_seo": 97.42,
+     "web_delivery": 99.89
+    },
+    "engine": {
+     "version": "0.8.24"
+    },
+    "verified": {
+     "date": "2026-12-26"
+    }
+   }
+  },
   {
    "title": "EXLR8 k6",
    "on": "1x RTX PRO 6000",
@@ -54,54 +93,75 @@
    "on": "1x DGX Spark"
   }
  ],
- "businessmark_note": "Here k6 solved two jobs fewer than k4 and the original BF16 weights, but 24 jobs are too few to say which one is better. The k6 result is our own run with this repo's recipe. The other two come from the BusinessMark leaderboard.",
+ "businessmark_note": "The first two rows are our own runs on one RTX PRO 6000. On tesserax 0.8.24, k4 with INT8 activations solved 12 of 24 jobs at 94.2% average score. The Spark rows come from the BusinessMark leaderboard.",
  "weights_text": [
   "**Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.",
-  "**Which one to pick.** k6 stays closer to the original model, most of all in agent work. It needs 7.5 GiB more than k4. The Mac Studio recipe uses k4 because tesserax 0.8.20 has no fast Mac kernel for the k6 experts: in our test, a prompt of 2,436 tokens took 69 seconds to read with k6 and 0.7 seconds with k4. The BF16 recipes load the original weights: at full BF16 on the Mac Studio, and converted to MXFP8 on the Spark and the RTX PRO 6000. QuantMark has no score for the MXFP8 version.",
+  "**Which one to pick.** k6 stays closer to the original model, most of all in agent work, and fits well on 1x and 2x DGX Spark. On one RTX PRO 6000, k4 with INT8 activations runs much faster and holds 5.64M tokens of FP8 KV. The Mac Studio recipe uses k4 because tesserax 0.8.20 had no fast Mac kernel for k6 experts. The 24 GB Mac mini and 32 GB MacBook Pro recipes use bit272-k4d-small and bit300-small with a 10.56 GB NF4 embedding table; QuantMark scores above are for the full-table weights.",
   "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and k6 means 6."
  ],
  "realmark": [
+  {
+   "title": "EXLR8 k4 (INT8 act)",
+   "hardware": "1x RTX PRO 6000",
+   "score": 3624.6,
+   "grade": "B",
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
+  },
   {
    "title": "BF16 (MXFP8)",
    "hardware": "1x RTX PRO 6000",
    "score": 3345.2,
    "grade": "B",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
   },
   {
    "title": "EXLR8 k6",
    "hardware": "1x RTX PRO 6000",
    "score": 3191.9,
    "grade": "B+",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
   },
   {
    "title": "BF16 (MXFP8)",
    "hardware": "Mac Studio",
    "score": 2476.3,
    "grade": "B+",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
   },
   {
    "title": "EXLR8 k6",
    "hardware": "2x DGX Spark",
    "score": 2441.8,
    "grade": "B+",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
   },
   {
    "title": "EXLR8 k6",
    "hardware": "1x DGX Spark",
    "score": 1977.6,
    "grade": "B",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
   },
   {
    "title": "BF16 (MXFP8)",
    "hardware": "1x DGX Spark",
    "score": 1922.1,
    "grade": "B-",
-   "how": "Our runs, 2026-12-23 and 12-24, tesserax 0.8.20. Thinking was off: with it on, the k4 weights got stuck in a loop and the test stopped. k6 on one Spark ran before its 12-24 change in how it reads prompts."
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
+  },
+  {
+   "title": "EXLR8 bit300-small",
+   "hardware": "MacBook Pro, 32 GB",
+   "score": 1157.2,
+   "grade": "C+",
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
+  },
+  {
+   "title": "EXLR8 bit272-k4d-small",
+   "hardware": "Mac mini, 24 GB",
+   "score": 805.4,
+   "grade": "C-",
+   "how": "Our runs, 2026-12-23 to 12-26. The 1x RTX PRO 6000 k4 INT8 run and 24/32 GB Mac runs used tesserax 0.8.23 to 0.8.24 builds; the earlier rows used 0.8.20 with thinking off."
   }
  ]
 }

@@ -1,0 +1,32 @@
+# title: Qwen4-35B-A3B bit272-k4d-small
+# hardware: Mac mini M4, 24 GB
+# min_tesserax: 0.8.23
+# tested: 2026-12-26 on an M4 with tesserax 0.8.23. 2 sessions ran for 5 minutes: 96 requests finished with no errors, peak RSS 16.7 GiB, and swap fell by 48 MiB.
+name = "qwen4-35b-a3b-exlr8-mac24"
+about = "Qwen4-35B-A3B EXLR8 v2 bit272-k4d-small + DFlash2 on a 24 GB Mac mini M4 with 131,072 pooled FP8 KV (2 slots, 128K context)"
+
+[weights]
+hf = "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@1db144d0748bc8a427abed487f0b56e9d0081715"
+extra = { draft = "kindlingai/Qwen4-35B-A3B-DFlash2-exlr8-k4@ec4c13c2345b646b92a2dcff0f6715f6da517fb8" }
+
+[lower]
+compute = "bf16"
+
+[serve]
+task = "generate"
+served_model_name = "qwen4-35b-a3b"
+manifest = "bit272-k4d-small"
+kv_dtype = "fp8"
+max_model_len = 131072
+kv_cache_tokens = 131072
+slots = 2
+spec_adaptive = true
+reuse_prefix = true
+guided = true
+sampling_defaults = "model"
+
+[config."generation_config.json"]
+temperature = 0.7
+top_p = 0.95
+top_k = 20
+min_p = 0.05

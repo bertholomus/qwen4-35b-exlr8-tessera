@@ -1,10 +1,10 @@
 # Qwen4-35B-A3B k6 on one DGX Spark
 
-Runs Qwen4-35B-A3B EXLR8 v2 k6 with 4,194,304 tokens of FP8 KV shared by up to 16 sessions, up to 1M tokens of context per session, and the DFlash2 speculative drafter. It reads pictures too.
+Runs Qwen4-35B-A3B EXLR8 v2 k6 with 6,029,312 tokens of FP8 KV shared by up to 16 sessions, up to 1M tokens of context per session, and the DFlash2 speculative drafter. It reads pictures too.
 
 ## Run it
 
-You need one DGX Spark (128 GB), about 80 GB of free disk, and tesserax 0.8.20 or newer.
+You need one DGX Spark (128 GB), about 80 GB of free disk, and tesserax 0.8.24 or newer.
 
 The main [README](https://github.com/bertholomus/qwen4-35b-exlr8-tessera#readme) has the one-line command. From a clone of this repo:
 
@@ -16,7 +16,7 @@ The first start downloads about 70 GB: the pinned EXLR8 weights and the DFlash2 
 
 ## Measured speed
 
-1x DGX Spark, tesserax 0.8.20, 2026-12-23, low reasoning effort. This recipe then read prompts in blocks of 4,096 tokens. It now reads them in order, in blocks of 2,048, which was about as fast. One-session numbers are the median of 5 runs. In 2 of the 5 code runs the model used all 8,192 allowed tokens on thinking and never reached the answer. Those two ran at 119.3 and 117.4 tok/s.
+1x DGX Spark, tesserax 0.8.20, 2026-12-23, low reasoning effort, at the earlier 4,194,304 FP8 KV pool. This recipe then read prompts in blocks of 4,096 tokens. It now reads them in order, in blocks of 2,048, which was about as fast. One-session numbers are the median of 5 runs. In 2 of the 5 code runs the model used all 8,192 allowed tokens on thinking and never reached the answer. Those two ran at 119.3 and 117.4 tok/s.
 
 | Test | Result |
 |---|---|
@@ -43,16 +43,18 @@ This is a different test from the speed table above, so compare the two columns 
 
 ## Load test
 
-16 sessions ran at once for 51 minutes on tesserax 0.8.20 with short, 8K, 32K and 128K prompts (up to 210K tokens) and pictures.
+On 2026-12-27 we tested the expanded 6,029,312-token FP8 KV pool on tesserax 0.8.24 with 16 sessions at once, long prompts, and pictures.
 
-- 660 requests finished with no errors, after reading 23.6 million prompt tokens.
-- The lowest free memory was 23.9 GiB. It stayed near 27 GiB for most of the test, then fell by about 3 GiB while the last prompts of about 200K tokens finished.
-- The longest wait for an answer was about 47 minutes. Six of the longest prompts waited more than 30 minutes while all 16 sessions were busy.
-- All 43 picture tests passed.
+- 158 requests finished with no errors and no loops.
+- All 9 picture tests passed.
+- The lowest free memory was 8.3 GiB, with 0.0 MiB of swap used.
+- A follow-up check at 6,291,456 tokens also passed with 5.1 GiB free and no swap, so 6,029,312 leaves a tested cushion.
+
+An earlier 51-minute soak on tesserax 0.8.20 at 4,194,304 tokens finished 660 requests (23.6 million prompt tokens, up to 210K tokens per prompt, and 43 picture tests) with no errors. The longest wait for an answer was about 47 minutes while all 16 sessions were busy.
 
 ## Lookups in very long prompts
 
-The load test also asks the model to find one item in a long list of near-identical lines. It got 193 of 220 right.
+The 51-minute load test also asks the model to find one item in a long list of near-identical lines. It got 193 of 220 right.
 
 We asked the smaller k4 version of these weights the same 48 questions (thinking off) one at a time and with 16 sessions at once, on tesserax 0.8.20:
 
