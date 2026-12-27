@@ -11,15 +11,17 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 ## Measured speed
 
 <!-- speeds:start -->
-| Hardware | Recipe | 1<br>session | 8<br>sessions | Prefill,<br>32K | Context | KV tokens |
+| Hardware | Recipe | 1<br>session | Many sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [k6](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k6) | **120.6** | **315.5** | **4,103** | 1M | 4,194,304&nbsp;fp8 |
-| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1** | **4,559** | 1M | 3,145,728&nbsp;fp8 |
-| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [k6](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k6) | **200.4** | **476.8** | **7,049** | 1M | 6,291,456&nbsp;fp8 |
-| Mac&nbsp;Studio, 256&nbsp;GB | [k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7** | **4,163** | 1M | 2,097,152&nbsp;bf16 |
-| Mac&nbsp;Studio, 256&nbsp;GB | [BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | **214.4** | **368.7** | **4,957** | 1M | 2,097,152&nbsp;bf16 |
-| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [k6](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k6) | **430.9** | **955.0** | **12,760** | 1M | 4,980,736&nbsp;fp8 |
-| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [BF16 (MXFP8)](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-bf16-mxfp8) | **426.3** | **877.4** | **18,669** | 1M | 4,194,304&nbsp;fp8 |
+| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [k6](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k6) | **120.6** | **315.5**&nbsp;(8&nbsp;sessions) | **4,103** | 1M | 6,029,312&nbsp;fp8 |
+| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1**&nbsp;(8&nbsp;sessions) | **4,559** | 1M | 3,145,728&nbsp;fp8 |
+| 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [k6](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k6) | **200.4** | **476.8**&nbsp;(8&nbsp;sessions) | **7,049** | 1M | 6,291,456&nbsp;fp8 |
+| Mac&nbsp;mini&nbsp;M4, 24&nbsp;GB | [bit272-k4d-small](#mac-mini-m4-24-gb-qwen4-35b-a3b-bit272-k4d-small) | **65.4** | **60.7**&nbsp;(2&nbsp;sessions) | **351** | 131,072 | 131,072&nbsp;fp8 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7**&nbsp;(8&nbsp;sessions) | **4,163** | 1M | 2,097,152&nbsp;bf16 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | **214.4** | **368.7**&nbsp;(8&nbsp;sessions) | **4,957** | 1M | 2,097,152&nbsp;bf16 |
+| MacBook&nbsp;Pro&nbsp;M2&nbsp;Max, 32&nbsp;GB | [bit300-small](#macbook-pro-m2-max-32-gb-qwen4-35b-a3b-bit300-small) | **79.3** | **74.9**&nbsp;(2&nbsp;sessions) | **578** | 262,144 | 262,144&nbsp;fp8 |
+| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [k4](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k4) | **566.4** | **1,551.5**&nbsp;(16&nbsp;sessions) | **25,449** | 1M | 5,636,096&nbsp;fp8 |
+| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [BF16 (MXFP8)](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-bf16-mxfp8) | **426.3** | **877.4**&nbsp;(8&nbsp;sessions) | **18,669** | 1M | 4,194,304&nbsp;fp8 |
 
 Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
 <!-- speeds:end -->
@@ -42,10 +44,10 @@ The first start also builds GPU code for your machine, and this can take a while
 [![Qwen4-35B-A3B k6 on 1x DGX Spark, 128 GB: 120.6 tok/s for one session, 315.5 tok/s in total for 8 sessions, 4,103 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#58091ac33c7d654c7f18e9f8b9a6a263aeaf3cd8 serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#e2b59538bb824ca7c80fb50834a6963e9d7efe40 serve
 ```
 
-Tested: 2026-12-24 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 660 requests finished with no errors, and at least 23.9 GiB of memory stayed free.
+Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 with tesserax 0.8.24. 16 sessions ran at 6,029,312 FP8 KV: 158 requests finished with no errors, 0 swap used, and at least 8.3 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x/)**
 
@@ -57,7 +59,7 @@ Tested: 2026-12-24 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 660 req
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#42827621f3f24f4f5f50e9bc745daf7ac7e8ef2b serve
 ```
 
-Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 667 requests finished with no errors, and at least 27.5 GiB of memory stayed free.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 667 requests finished with no errors, and at least 27.5 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x-bf16/)**
 
@@ -67,9 +69,22 @@ Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 51 minutes: 667 req
 
 Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#194f519abf238264a020f6c40117d9737daafecf`.
 
-Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 982 requests finished with no errors, and at least 47.4 GiB of memory stayed free on each Spark.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 982 requests finished with no errors, and at least 47.4 GiB of memory stayed free on each Spark.
 
 **[Recipe and full results](dgx-spark-2x/)**
+
+### Mac mini M4, 24 GB: Qwen4-35B-A3B bit272-k4d-small
+
+[![Qwen4-35B-A3B bit272-k4d-small on Mac mini M4, 24 GB: 65.4 tok/s for one session, 60.7 tok/s in total for 2 sessions, 351 tok/s prefill, 131,072 tokens of context](docs/cards/mac-mini-24gb.svg)](mac-mini-24gb/)
+
+```bash
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#a48de04c4bfa12ed3e030a09c550148a3924bd89 serve
+```
+
+Needs tesserax 0.8.23 or newer. Tested: 2026-12-26 on an M4 with tesserax 0.8.23. 2 sessions ran for 5 minutes: 96 requests finished with no errors, peak RSS 16.7 GiB, and swap fell by 48 MiB.
+
+**[Recipe and full results](mac-mini-24gb/)**
 
 ### Mac Studio, 256 GB: Qwen4-35B-A3B k4
 
@@ -80,7 +95,7 @@ ulimit -n 10240   # macOS allows 256 open files by default, and loading can need
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#3d8a34ca7a3816e00a0bd679924c1ed5e16c9e7f serve
 ```
 
-Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 minutes: 591 requests finished with no errors, and at least 67% of memory stayed free.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 minutes: 591 requests finished with no errors, and at least 67% of memory stayed free.
 
 **[Recipe and full results](mac-studio-256gb/)**
 
@@ -93,19 +108,32 @@ ulimit -n 10240   # macOS allows 256 open files by default, and loading can need
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#e3cf53920d6c96ae5ea72a3589b973f673392658 serve
 ```
 
-Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 44 minutes: 648 requests finished with no errors, and at least 49% of memory stayed free.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 44 minutes: 648 requests finished with no errors, and at least 49% of memory stayed free.
 
 **[Recipe and full results](mac-studio-256gb-bf16/)**
 
-### 1x RTX PRO 6000, 96 GB: Qwen4-35B-A3B k6
+### MacBook Pro M2 Max, 32 GB: Qwen4-35B-A3B bit300-small
 
-[![Qwen4-35B-A3B k6 on 1x RTX PRO 6000, 96 GB: 430.9 tok/s for one session, 955.0 tok/s in total for 8 sessions, 12,760 tok/s prefill, 1M tokens of context](docs/cards/rtx-pro-6000-1x.svg)](rtx-pro-6000-1x/)
+[![Qwen4-35B-A3B bit300-small on MacBook Pro M2 Max, 32 GB: 79.3 tok/s for one session, 74.9 tok/s in total for 2 sessions, 578 tok/s prefill, 262,144 tokens of context](docs/cards/macbook-pro-32gb.svg)](macbook-pro-32gb/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#e3cb675eceed9ae92bea52328016e1c820326567 serve
+ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#9a7284aca0e2e2e7ae88bd48803461dc99915b51 serve
 ```
 
-Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 43 minutes: 1,926 requests finished with no errors, and at least 4.0 GiB of GPU memory stayed free.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-26 on an M2 Max with tesserax 0.8.20. 2 sessions ran for 5 minutes: 176 requests finished with no errors, peak RSS 19.2 GiB, and 0 swapouts.
+
+**[Recipe and full results](macbook-pro-32gb/)**
+
+### 1x RTX PRO 6000, 96 GB: Qwen4-35B-A3B k4
+
+[![Qwen4-35B-A3B k4 on 1x RTX PRO 6000, 96 GB: 566.4 tok/s for one session, 1,551.5 tok/s in total for 16 sessions, 25,449 tok/s prefill, 1M tokens of context](docs/cards/rtx-pro-6000-1x.svg)](rtx-pro-6000-1x/)
+
+```bash
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#d2cbb3fae9fe3f91a4567fa2f8c379f5425e7ab2 serve
+```
+
+Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 on an RTX PRO 6000 Max-Q with tesserax 0.8.24. 16 sessions ran at 5,636,096 FP8 KV: 501 requests finished with no errors, and at least 3.9 GiB of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x/)**
 
@@ -117,7 +145,7 @@ Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 se
 tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#dc13a0a865116dc19fbefd881acdc8a0ba174a4c serve
 ```
 
-Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
+Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an RTX PRO 6000 Server Edition with tesserax 0.8.20. 16 sessions ran for 41 minutes: 2,575 requests finished with no errors, and at least 4.2 GiB of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x-bf16/)**
 <!-- recipes:end -->
@@ -139,7 +167,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. Here k6 solved two jobs fewer than k4 and the original BF16 weights, but 24 jobs are too few to say which one is better. The k6 result is our own run with this repo's recipe. The other two come from the BusinessMark leaderboard.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first two rows are our own runs on one RTX PRO 6000. On tesserax 0.8.24, k4 with INT8 activations solved 12 of 24 jobs at 94.2% average score. The Spark rows come from the BusinessMark leaderboard.
 
 ### RealMark
 
@@ -153,23 +181,23 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/qwen4/)
 
-| Weights | EXLR8 k4 | EXLR8 k6 |
-| --- | --- | --- |
-| Used on | Mac Studio | 1x and 2x DGX Spark, RTX PRO 6000 |
-| Bits per weight | 4.58 | 6.42 |
-| Loaded size | 57 GiB | 64 GiB |
-| **Fidelity** | **96.3%** | **97.5%** |
-| in code | 97.1% | 98.4% |
-| in agent work | 87.4% | 91.2% |
-| in long text | 97.6% | 98.5% |
-| in reasoning | 98.4% | 98.8% |
-| in prose | 97.9% | 98.6% |
+| Weights | EXLR8 bit272-k4d | EXLR8 bit300 | EXLR8 k4 | EXLR8 k6 |
+| --- | --- | --- | --- | --- |
+| Used on | Mac mini 24 GB (small PLE) | MacBook Pro 32 GB (small PLE) | RTX PRO 6000, Mac Studio | 1x and 2x DGX Spark |
+| Bits per weight | 3.26 | 3.68 | 4.58 | 6.42 |
+| Loaded size | 33 GiB | 53 GiB | 57 GiB | 64 GiB |
+| **Fidelity** | **91.2%** | **93.4%** | **96.3%** | **97.5%** |
+| in code | 92.0% | 93.9% | 97.1% | 98.4% |
+| in agent work | 72.9% | 79.7% | 87.4% | 91.2% |
+| in long text | 93.8% | 95.6% | 97.6% | 98.5% |
+| in reasoning | 96.7% | 97.6% | 98.4% | 98.8% |
+| in prose | 94.9% | 96.3% | 97.9% | 98.6% |
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
 
 **Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.
 
-**Which one to pick.** k6 stays closer to the original model, most of all in agent work. It needs 7.5 GiB more than k4. The Mac Studio recipe uses k4 because tesserax 0.8.20 has no fast Mac kernel for the k6 experts: in our test, a prompt of 2,436 tokens took 69 seconds to read with k6 and 0.7 seconds with k4. The BF16 recipes load the original weights: at full BF16 on the Mac Studio, and converted to MXFP8 on the Spark and the RTX PRO 6000. QuantMark has no score for the MXFP8 version.
+**Which one to pick.** k6 stays closer to the original model, most of all in agent work, and fits well on 1x and 2x DGX Spark. On one RTX PRO 6000, k4 with INT8 activations runs much faster and holds 5.64M tokens of FP8 KV. The Mac Studio recipe uses k4 because tesserax 0.8.20 had no fast Mac kernel for k6 experts. The 24 GB Mac mini and 32 GB MacBook Pro recipes use bit272-k4d-small and bit300-small with a 10.56 GB NF4 embedding table; QuantMark scores above are for the full-table weights.
 
 **What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and k6 means 6.
 <!-- weights:end -->
