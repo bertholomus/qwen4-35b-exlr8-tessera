@@ -20,7 +20,7 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 | Mac&nbsp;Studio, 256&nbsp;GB | [k6](#mac-studio-256-gb-qwen4-35b-a3b-k6) | **219.5** | **415.0**&nbsp;(8&nbsp;sessions) | **7,130** | 1M | 2,097,152&nbsp;bf16 |
 | Mac&nbsp;Studio, 256&nbsp;GB | [BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | **214.4** | **368.7**&nbsp;(8&nbsp;sessions) | **4,957** | 1M | 2,097,152&nbsp;bf16 |
 | MacBook&nbsp;Pro&nbsp;M2&nbsp;Max, 32&nbsp;GB | [bit300-small](#macbook-pro-m2-max-32-gb-qwen4-35b-a3b-bit300-small) | **79.3** | **74.9**&nbsp;(2&nbsp;sessions) | **578** | 262,144 | 262,144&nbsp;fp8 |
-| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [k4](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k4) | **566.4** | **1,551.5**&nbsp;(16&nbsp;sessions) | **25,449** | 1M | 5,636,096&nbsp;fp8 |
+| 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [k4-q8](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k4-q8) | **580.3** | **1,747.8**&nbsp;(16&nbsp;sessions) | **24,043** | 1M | 5,636,096&nbsp;fp8 |
 | 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [BF16 (MXFP8)](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-bf16-mxfp8) | **426.3** | **877.4**&nbsp;(8&nbsp;sessions) | **18,669** | 1M | 4,194,304&nbsp;fp8 |
 
 Speeds are tok/s. One session writes code. With more sessions, the number is the total of all of them. Prefill is reading a new prompt. How each one was measured is on its card.
@@ -125,15 +125,15 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-26 on an M2 Max with tesserax 0.
 
 **[Recipe and full results](macbook-pro-32gb/)**
 
-### 1x RTX PRO 6000, 96 GB: Qwen4-35B-A3B k4
+### 1x RTX PRO 6000, 96 GB: Qwen4-35B-A3B k4-q8
 
-[![Qwen4-35B-A3B k4 on 1x RTX PRO 6000, 96 GB: 566.4 tok/s for one session, 1,551.5 tok/s in total for 16 sessions, 25,449 tok/s prefill, 1M tokens of context](docs/cards/rtx-pro-6000-1x.svg)](rtx-pro-6000-1x/)
+[![Qwen4-35B-A3B k4-q8 on 1x RTX PRO 6000, 96 GB: 580.3 tok/s for one session, 1,747.8 tok/s in total for 16 sessions, 24,043 tok/s prefill, 1M tokens of context](docs/cards/rtx-pro-6000-1x.svg)](rtx-pro-6000-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#d2cbb3fae9fe3f91a4567fa2f8c379f5425e7ab2 serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#c8ef6fd100f3bbdc9375d31c36679cca3719d02c serve
 ```
 
-Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 on an RTX PRO 6000 Max-Q with tesserax 0.8.24. 16 sessions ran at 5,636,096 FP8 KV: 501 requests finished with no errors, and at least 3.9 GiB of GPU memory stayed free.
+Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 on an RTX PRO 6000 Max-Q with tesserax 0.8.25. 16 sessions ran at 5,636,096 FP8 KV: 522 requests finished with no errors, and at least 3.0 GiB of GPU memory stayed free.
 
 **[Recipe and full results](rtx-pro-6000-1x/)**
 
@@ -167,7 +167,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first three rows are our own runs on one RTX PRO 6000 and one 256 GB Mac Studio. On tesserax 0.8.24, k4 with INT8 activations solved 12 of 24 jobs at 94.2% average score; on tesserax 0.8.25, EXLR8 v3 k6 on Mac Studio solved 10 of 24 at 92.6%. The Spark rows come from the BusinessMark leaderboard.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first three rows are our own runs on one RTX PRO 6000 and one 256 GB Mac Studio. On tesserax 0.8.25, k4-q8 with INT8 activations solved 12 of 24 jobs at 94.5% average score (speed 189.6); EXLR8 v3 k6 on Mac Studio solved 10 of 24 at 92.6%. The Spark rows come from the BusinessMark leaderboard.
 
 ### RealMark
 
