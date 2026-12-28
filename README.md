@@ -17,7 +17,7 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 | 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1**&nbsp;(8&nbsp;sessions) | **4,559** | 1M | 3,145,728&nbsp;fp8 |
 | 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [k6](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k6) | **200.4** | **476.8**&nbsp;(8&nbsp;sessions) | **7,049** | 1M | 6,291,456&nbsp;fp8 |
 | Mac&nbsp;mini&nbsp;M4, 24&nbsp;GB | [bit272-k4d-small](#mac-mini-m4-24-gb-qwen4-35b-a3b-bit272-k4d-small) | **65.4** | **60.7**&nbsp;(2&nbsp;sessions) | **351** | 131,072 | 131,072&nbsp;fp8 |
-| Mac&nbsp;Studio, 256&nbsp;GB | [k4](#mac-studio-256-gb-qwen4-35b-a3b-k4) | **265.5** | **312.7**&nbsp;(8&nbsp;sessions) | **4,163** | 1M | 2,097,152&nbsp;bf16 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [v3-48g](#mac-studio-256-gb-qwen4-35b-a3b-v3-48g) | **219.5** | **415.0**&nbsp;(8&nbsp;sessions) | **7,130** | 1M | 2,097,152&nbsp;bf16 |
 | Mac&nbsp;Studio, 256&nbsp;GB | [BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | **214.4** | **368.7**&nbsp;(8&nbsp;sessions) | **4,957** | 1M | 2,097,152&nbsp;bf16 |
 | MacBook&nbsp;Pro&nbsp;M2&nbsp;Max, 32&nbsp;GB | [bit300-small](#macbook-pro-m2-max-32-gb-qwen4-35b-a3b-bit300-small) | **79.3** | **74.9**&nbsp;(2&nbsp;sessions) | **578** | 262,144 | 262,144&nbsp;fp8 |
 | 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [k4](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k4) | **566.4** | **1,551.5**&nbsp;(16&nbsp;sessions) | **25,449** | 1M | 5,636,096&nbsp;fp8 |
@@ -86,16 +86,16 @@ Needs tesserax 0.8.23 or newer. Tested: 2026-12-26 on an M4 with tesserax 0.8.23
 
 **[Recipe and full results](mac-mini-24gb/)**
 
-### Mac Studio, 256 GB: Qwen4-35B-A3B k4
+### Mac Studio, 256 GB: Qwen4-35B-A3B v3-48g
 
-[![Qwen4-35B-A3B k4 on Mac Studio, 256 GB: 265.5 tok/s for one session, 312.7 tok/s in total for 8 sessions, 4,163 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
+[![Qwen4-35B-A3B v3-48g on Mac Studio, 256 GB: 219.5 tok/s for one session, 415.0 tok/s in total for 8 sessions, 7,130 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
 
 ```bash
 ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#3d8a34ca7a3816e00a0bd679924c1ed5e16c9e7f serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#dabf39c41d3cc04fb4b53fe36815e4f56d50ea0a serve
 ```
 
-Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 on an M5 Ultra with tesserax 0.8.20. 8 sessions ran for 43 minutes: 591 requests finished with no errors, and at least 67% of memory stayed free.
+Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 on an M5 Ultra with tesserax 0.8.25. 12 to 16 sessions ran for 5 minutes: 133 requests finished with no errors, 0 swapouts, and at least 90 GiB of memory stayed free.
 
 **[Recipe and full results](mac-studio-256gb/)**
 
@@ -167,7 +167,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first two rows are our own runs on one RTX PRO 6000. On tesserax 0.8.24, k4 with INT8 activations solved 12 of 24 jobs at 94.2% average score. The Spark rows come from the BusinessMark leaderboard.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first three rows are our own runs on one RTX PRO 6000 and one 256 GB Mac Studio. On tesserax 0.8.24, k4 with INT8 activations solved 12 of 24 jobs at 94.2% average score; on tesserax 0.8.25, v3-48g on Mac Studio solved 10 of 24 at 92.6%. The Spark rows come from the BusinessMark leaderboard.
 
 ### RealMark
 
@@ -183,7 +183,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 | Weights | EXLR8 bit272-k4d | EXLR8 bit300 | EXLR8 k4 | EXLR8 k6 |
 | --- | --- | --- | --- | --- |
-| Used on | Mac mini 24 GB (small PLE) | MacBook Pro 32 GB (small PLE) | RTX PRO 6000, Mac Studio | 1x and 2x DGX Spark |
+| Used on | Mac mini 24 GB (small PLE) | MacBook Pro 32 GB (small PLE) | RTX PRO 6000 | 1x and 2x DGX Spark |
 | Bits per weight | 3.26 | 3.68 | 4.58 | 6.42 |
 | Loaded size | 33 GiB | 53 GiB | 57 GiB | 64 GiB |
 | **Fidelity** | **91.2%** | **93.4%** | **96.3%** | **97.5%** |
@@ -197,7 +197,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 **Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.
 
-**Which one to pick.** k6 stays closer to the original model, most of all in agent work, and fits well on 1x and 2x DGX Spark. On one RTX PRO 6000, k4 with INT8 activations runs much faster and holds 5.64M tokens of FP8 KV. The Mac Studio recipe uses k4 because tesserax 0.8.20 had no fast Mac kernel for k6 experts. The 24 GB Mac mini and 32 GB MacBook Pro recipes use bit272-k4d-small and bit300-small with a 10.56 GB NF4 embedding table; QuantMark scores above are for the full-table weights.
+**Which one to pick.** k6 stays closer to the original model, most of all in agent work, and fits well on 1x and 2x DGX Spark. On one RTX PRO 6000, k4 with INT8 activations runs much faster and holds 5.64M tokens of FP8 KV. The 256 GB Mac Studio recipe uses v3-48g (EXLR8 v3 6.00 bpw K6 experts with BF16 dense weights) on tesserax 0.8.24 or newer. The 24 GB Mac mini and 32 GB MacBook Pro recipes use bit272-k4d-small and bit300-small with a 10.56 GB NF4 embedding table; QuantMark scores above are for the full-table weights.
 
 **What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and k6 means 6.
 <!-- weights:end -->
