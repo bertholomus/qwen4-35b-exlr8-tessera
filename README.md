@@ -92,10 +92,10 @@ Needs tesserax 0.8.23 or newer. Tested: 2026-12-26 on an M4 with tesserax 0.8.23
 
 ```bash
 ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#dabf39c41d3cc04fb4b53fe36815e4f56d50ea0a serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#99fdf702f3576c4ae07d1c0c2a14bbcd93071b7b serve
 ```
 
-Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 on an M5 Ultra with tesserax 0.8.25. 12 to 16 sessions ran for 5 minutes: 133 requests finished with no errors, 0 swapouts, and at least 90 GiB of memory stayed free.
+Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 on an M5 Ultra with tesserax 0.8.25. 12 to 16 sessions ran for 5 minutes: 133 requests finished with no errors, peak RSS 61.4 GiB, 0 swapouts, and at least 90 GiB of memory stayed free.
 
 **[Recipe and full results](mac-studio-256gb/)**
 
