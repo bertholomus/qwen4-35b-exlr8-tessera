@@ -1,7 +1,7 @@
 # title: Qwen4-35B-A3B v3-48g
 # hardware: Mac Studio, 256 GB
 # min_tesserax: 0.8.24
-# tested: 2026-12-27 on an M5 Ultra with tesserax 0.8.25. 12 to 16 sessions ran for 5 minutes: 133 requests finished with no errors, 0 swapouts, and at least 90 GiB of memory stayed free.
+# tested: 2026-12-27 on an M5 Ultra with tesserax 0.8.25. 12 to 16 sessions ran for 5 minutes: 133 requests finished with no errors, peak RSS 61.4 GiB, 0 swapouts, and at least 90 GiB of memory stayed free.
 # weights: kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@05f3b69a
 # drafter: kindlingai/Qwen4-35B-A3B-DFlash2-exlr8-k4@ec4c13c2
 name = "qwen4-35b-a3b-exlr8-mac-studio"
