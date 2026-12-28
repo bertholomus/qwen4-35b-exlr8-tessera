@@ -1,11 +1,11 @@
-# title: Qwen4-35B-A3B v3-48g
+# title: Qwen4-35B-A3B k6
 # hardware: Mac Studio, 256 GB
 # min_tesserax: 0.8.24
 # tested: 2026-12-27 on an M5 Ultra with tesserax 0.8.25. 12 to 16 sessions ran for 5 minutes: 133 requests finished with no errors, peak RSS 61.4 GiB, 0 swapouts, and at least 90 GiB of memory stayed free.
 # weights: kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@05f3b69a
 # drafter: kindlingai/Qwen4-35B-A3B-DFlash2-exlr8-k4@ec4c13c2
 name = "qwen4-35b-a3b-exlr8-mac-studio"
-about = "Qwen4-35B-A3B EXLR8 v3-48g + DFlash2 on Mac Studio M5 Ultra (256 GB) with 2,097,152 pooled BF16 KV (16 slots, 1M context)"
+about = "Qwen4-35B-A3B EXLR8 v3 k6 + DFlash2 on Mac Studio M5 Ultra (256 GB) with 2,097,152 pooled BF16 KV (16 slots, 1M context)"
 
 [weights]
 hf = "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@05f3b69a6f4b5f8b6a36c4aa1f6a45463507e9ac"

@@ -167,7 +167,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first three rows are our own runs on one RTX PRO 6000 and one 256 GB Mac Studio. On tesserax 0.8.24, k4 with INT8 activations solved 12 of 24 jobs at 94.2% average score; on tesserax 0.8.25, v3-48g on Mac Studio solved 10 of 24 at 92.6%. The Spark rows come from the BusinessMark leaderboard.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first three rows are our own runs on one RTX PRO 6000 and one 256 GB Mac Studio. On tesserax 0.8.24, k4 with INT8 activations solved 12 of 24 jobs at 94.2% average score; on tesserax 0.8.25, EXLR8 v3 k6 on Mac Studio solved 10 of 24 at 92.6%. The Spark rows come from the BusinessMark leaderboard.
 
 ### RealMark
 
@@ -197,7 +197,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 **Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.
 
-**Which one to pick.** k6 stays closer to the original model, most of all in agent work, and fits well on 1x and 2x DGX Spark. On one RTX PRO 6000, k4 with INT8 activations runs much faster and holds 5.64M tokens of FP8 KV. The 256 GB Mac Studio recipe uses v3-48g (EXLR8 v3 6.00 bpw K6 experts with BF16 dense weights) on tesserax 0.8.24 or newer. The 24 GB Mac mini and 32 GB MacBook Pro recipes use bit272-k4d-small and bit300-small with a 10.56 GB NF4 embedding table; QuantMark scores above are for the full-table weights.
+**Which one to pick.** k6 stays closer to the original model, most of all in agent work, and fits well on 1x and 2x DGX Spark. On one RTX PRO 6000, k4 with INT8 activations runs much faster and holds 5.64M tokens of FP8 KV. The 256 GB Mac Studio recipe uses EXLR8 v3 k6 (6-bit routed experts with BF16 dense weights) on tesserax 0.8.24 or newer. The 24 GB Mac mini and 32 GB MacBook Pro recipes use bit272-k4d-small and bit300-small with a 10.56 GB NF4 embedding table; QuantMark scores above are for the full-table weights.
 
 **What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and k6 means 6.
 <!-- weights:end -->
