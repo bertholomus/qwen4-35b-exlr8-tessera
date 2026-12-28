@@ -17,7 +17,7 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 | 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1**&nbsp;(8&nbsp;sessions) | **4,559** | 1M | 3,145,728&nbsp;fp8 |
 | 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [k6](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k6) | **200.4** | **476.8**&nbsp;(8&nbsp;sessions) | **7,049** | 1M | 6,291,456&nbsp;fp8 |
 | Mac&nbsp;mini&nbsp;M4, 24&nbsp;GB | [bit272-k4d-small](#mac-mini-m4-24-gb-qwen4-35b-a3b-bit272-k4d-small) | **65.4** | **60.7**&nbsp;(2&nbsp;sessions) | **351** | 131,072 | 131,072&nbsp;fp8 |
-| Mac&nbsp;Studio, 256&nbsp;GB | [v3-48g](#mac-studio-256-gb-qwen4-35b-a3b-v3-48g) | **219.5** | **415.0**&nbsp;(8&nbsp;sessions) | **7,130** | 1M | 2,097,152&nbsp;bf16 |
+| Mac&nbsp;Studio, 256&nbsp;GB | [k6](#mac-studio-256-gb-qwen4-35b-a3b-k6) | **219.5** | **415.0**&nbsp;(8&nbsp;sessions) | **7,130** | 1M | 2,097,152&nbsp;bf16 |
 | Mac&nbsp;Studio, 256&nbsp;GB | [BF16](#mac-studio-256-gb-qwen4-35b-a3b-bf16) | **214.4** | **368.7**&nbsp;(8&nbsp;sessions) | **4,957** | 1M | 2,097,152&nbsp;bf16 |
 | MacBook&nbsp;Pro&nbsp;M2&nbsp;Max, 32&nbsp;GB | [bit300-small](#macbook-pro-m2-max-32-gb-qwen4-35b-a3b-bit300-small) | **79.3** | **74.9**&nbsp;(2&nbsp;sessions) | **578** | 262,144 | 262,144&nbsp;fp8 |
 | 1x&nbsp;RTX&nbsp;PRO&nbsp;6000, 96&nbsp;GB | [k4](#1x-rtx-pro-6000-96-gb-qwen4-35b-a3b-k4) | **566.4** | **1,551.5**&nbsp;(16&nbsp;sessions) | **25,449** | 1M | 5,636,096&nbsp;fp8 |
@@ -86,13 +86,13 @@ Needs tesserax 0.8.23 or newer. Tested: 2026-12-26 on an M4 with tesserax 0.8.23
 
 **[Recipe and full results](mac-mini-24gb/)**
 
-### Mac Studio, 256 GB: Qwen4-35B-A3B v3-48g
+### Mac Studio, 256 GB: Qwen4-35B-A3B k6
 
-[![Qwen4-35B-A3B v3-48g on Mac Studio, 256 GB: 219.5 tok/s for one session, 415.0 tok/s in total for 8 sessions, 7,130 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
+[![Qwen4-35B-A3B k6 on Mac Studio, 256 GB: 219.5 tok/s for one session, 415.0 tok/s in total for 8 sessions, 7,130 tok/s prefill, 1M tokens of context](docs/cards/mac-studio-256gb.svg)](mac-studio-256gb/)
 
 ```bash
 ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#99fdf702f3576c4ae07d1c0c2a14bbcd93071b7b serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#6e6eefbdf2f6c3ead4d15bf9f8212b3841804330 serve
 ```
 
 Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 on an M5 Ultra with tesserax 0.8.25. 12 to 16 sessions ran for 5 minutes: 133 requests finished with no errors, peak RSS 61.4 GiB, 0 swapouts, and at least 90 GiB of memory stayed free.
