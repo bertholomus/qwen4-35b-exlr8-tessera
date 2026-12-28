@@ -1,6 +1,6 @@
-# Qwen4-35B-A3B v3-48g on a 256 GB Mac Studio
+# Qwen4-35B-A3B k6 on a 256 GB Mac Studio
 
-Runs Qwen4-35B-A3B EXLR8 v3-48g (K6 routed experts, BF16 dense weights, MXFP8 head) with the DFlash2 drafter. It holds 2,097,152 tokens of BF16 KV across up to 16 sessions, with up to 1M tokens per session, and reads pictures too.
+Runs Qwen4-35B-A3B EXLR8 v3 k6 (6-bit routed experts, BF16 dense weights, MXFP8 head) with the DFlash2 drafter. It holds 2,097,152 tokens of BF16 KV across up to 16 sessions, with up to 1M tokens per session, and reads pictures too.
 
 ## Run it
 
@@ -15,7 +15,7 @@ tesserax --recipe ./mac-studio-256gb serve
 
 The first line matters on a Mac. macOS lets a Terminal window open 256 files at a time, and this model needs more. Without it, tesserax stops with "Too many open files".
 
-The first start downloads about 72 GB: the pinned EXLR8 v3-48g weights and the DFlash2 drafter. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
+The first start downloads about 72 GB: the pinned EXLR8 v3 k6 weights and the DFlash2 drafter. Add `--host 0.0.0.0 --port 8000` to reach the server from other machines.
 
 ## Measured speed
 
