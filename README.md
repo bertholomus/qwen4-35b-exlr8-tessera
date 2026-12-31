@@ -67,7 +67,7 @@ Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sess
 
 [![Qwen4-35B-A3B k6 on 2x DGX Spark, 256 GB: 200.4 tok/s for one session, 476.8 tok/s in total for 8 sessions, 7,049 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-2x.svg)](dgx-spark-2x/)
 
-Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#194f519abf238264a020f6c40117d9737daafecf`.
+Needs 2 tesserax processes, one per machine or GPU. See [dgx-spark-2x/README.md](dgx-spark-2x/README.md#run-it) for the commands. The recipe is `git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#37bef03833f5a277fa8674145a1a561eee1735bd`.
 
 Needs tesserax 0.8.20 or newer. Tested: 2026-12-23 with tesserax 0.8.20. 16 sessions ran for 46 minutes: 982 requests finished with no errors, and at least 47.4 GiB of memory stayed free on each Spark.
 
