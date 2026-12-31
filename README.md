@@ -13,7 +13,7 @@ Tested settings for running Qwen4-35B-A3B with [Tessera](https://github.com/kind
 <!-- speeds:start -->
 | Hardware | Recipe | 1<br>session | Many sessions | Prefill,<br>32K | Context | KV tokens |
 |---|---|---|---|---|---|---|
-| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [k6](#1x-dgx-spark-128-gb-qwen4-35b-a3b-k6) | **120.6** | **315.5**&nbsp;(8&nbsp;sessions) | **4,103** | 1M | 6,029,312&nbsp;fp8 |
+| 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [bit325-k4d](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bit325-k4d) | **178.2** | **414.8**&nbsp;(8&nbsp;sessions) | **8,056** | 1M | 6,291,456&nbsp;fp8 |
 | 1x&nbsp;DGX&nbsp;Spark, 128&nbsp;GB | [BF16 (MXFP8)](#1x-dgx-spark-128-gb-qwen4-35b-a3b-bf16-mxfp8) | **117.2** | **248.1**&nbsp;(8&nbsp;sessions) | **4,559** | 1M | 3,145,728&nbsp;fp8 |
 | 2x&nbsp;DGX&nbsp;Spark, 256&nbsp;GB | [k6](#2x-dgx-spark-256-gb-qwen4-35b-a3b-k6) | **200.4** | **476.8**&nbsp;(8&nbsp;sessions) | **7,049** | 1M | 6,291,456&nbsp;fp8 |
 | Mac&nbsp;mini&nbsp;M4, 24&nbsp;GB | [bit272-k4d-small](#mac-mini-m4-24-gb-qwen4-35b-a3b-bit272-k4d-small) | **65.4** | **60.7**&nbsp;(2&nbsp;sessions) | **351** | 131,072 | 131,072&nbsp;fp8 |
@@ -39,15 +39,15 @@ Then copy the command for your hardware. The first start downloads the weights. 
 The first start also builds GPU code for your machine, and this can take a while. On two DGX Sparks that had never run the k6 recipe, the server was still not ready 30 minutes after the download. The next start took 5 minutes, because the finished code is kept in `~/.cache/tessera/kernels`.
 
 <!-- recipes:start -->
-### 1x DGX Spark, 128 GB: Qwen4-35B-A3B k6
+### 1x DGX Spark, 128 GB: Qwen4-35B-A3B bit325-k4d
 
-[![Qwen4-35B-A3B k6 on 1x DGX Spark, 128 GB: 120.6 tok/s for one session, 315.5 tok/s in total for 8 sessions, 4,103 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
+[![Qwen4-35B-A3B bit325-k4d on 1x DGX Spark, 128 GB: 178.2 tok/s for one session, 414.8 tok/s in total for 8 sessions, 8,056 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#e2b59538bb824ca7c80fb50834a6963e9d7efe40 serve
+tesserax --recipe git+https://github.com/bertholomus/qwen4-35b-exlr8-tessera#719c1663d7734df4e86dd2bfaba789652ff0e73d serve
 ```
 
-Needs tesserax 0.8.24 or newer. Tested: 2026-12-27 with tesserax 0.8.24. 16 sessions ran at 6,029,312 FP8 KV: 158 requests finished with no errors, 0 swap used, and at least 8.3 GiB of memory stayed free.
+Needs tesserax 0.8.26 or newer. Tested: 2026-12-30 on a DGX Spark with tesserax 0.8.26. 16 sessions ran at 6,291,456 FP8 KV: 565 requests finished with no errors, 0 swap used, and at least 80.0 GiB of memory stayed free.
 
 **[Recipe and full results](dgx-spark-1x/)**
 
@@ -167,7 +167,7 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
 
-[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first three rows are our own runs on one RTX PRO 6000 and one 256 GB Mac Studio. On tesserax 0.8.25, k4-q8 with INT8 activations solved 12 of 24 jobs at 94.5% average score (speed 189.6); EXLR8 v3 k6 on Mac Studio solved 10 of 24 at 92.6%. The Spark rows come from the BusinessMark leaderboard.
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. The first four rows are our own runs on one RTX PRO 6000, one 256 GB Mac Studio, and one DGX Spark. On tesserax 0.8.26, bit325-k4d with INT8 activations on one DGX Spark solved 10 of 24 jobs at 91.9% average score (speed 55.1, 0 unsafe actions). On tesserax 0.8.25, k4-q8 on one RTX PRO 6000 solved 12 of 24 at 94.5% (speed 189.6), and EXLR8 v3 k6 on Mac Studio solved 10 of 24 at 92.6%. The bottom Spark rows come from the BusinessMark leaderboard.
 
 ### RealMark
 
@@ -181,25 +181,25 @@ curl http://localhost:8000/v1/chat/completions \
 
 [![QuantMark fidelity against bits per weight](docs/weights.svg)](https://kindlingai.github.io/quantmark/models/qwen4/)
 
-| Weights | EXLR8 bit272-k4d | EXLR8 bit300 | EXLR8 k4 | EXLR8 k6 |
-| --- | --- | --- | --- | --- |
-| Used on | Mac mini 24 GB (small PLE) | MacBook Pro 32 GB (small PLE) | RTX PRO 6000 | 1x and 2x DGX Spark |
-| Bits per weight | 3.26 | 3.68 | 4.58 | 6.42 |
-| Loaded size | 33 GiB | 53 GiB | 57 GiB | 64 GiB |
-| **Fidelity** | **91.2%** | **93.4%** | **96.3%** | **97.5%** |
-| in code | 92.0% | 93.9% | 97.1% | 98.4% |
-| in agent work | 72.9% | 79.7% | 87.4% | 91.2% |
-| in long text | 93.8% | 95.6% | 97.6% | 98.5% |
-| in reasoning | 96.7% | 97.6% | 98.4% | 98.8% |
-| in prose | 94.9% | 96.3% | 97.9% | 98.6% |
+| Weights | EXLR8 bit272-k4d | EXLR8 bit300 | EXLR8 bit325-k4d | EXLR8 k4 | EXLR8 k6 |
+| --- | --- | --- | --- | --- | --- |
+| Used on | Mac mini 24 GB (small PLE) | MacBook Pro 32 GB (small PLE) | 1x DGX Spark | RTX PRO 6000 | 2x DGX Spark |
+| Bits per weight | 3.26 | 3.68 | 3.75 | 4.58 | 6.42 |
+| Loaded size | 33 GiB | 53 GiB | 35 GiB | 57 GiB | 64 GiB |
+| **Fidelity** | **91.2%** | **93.4%** | **93.4%** | **96.3%** | **97.5%** |
+| in code | 92.0% | 93.9% | 94.0% | 97.1% | 98.4% |
+| in agent work | 72.9% | 79.7% | 78.9% | 87.4% | 91.2% |
+| in long text | 93.8% | 95.6% | 95.4% | 97.6% | 98.5% |
+| in reasoning | 96.7% | 97.6% | 97.5% | 98.4% | 98.8% |
+| in prose | 94.9% | 96.3% | 96.2% | 97.9% | 98.6% |
 
 [QuantMark](https://github.com/kindlingai/quantmark) compares each quantization with the original model, word by word. A fidelity of 100% means the same predictions. It scores the weight files in a reference engine, so it does not include the effect of a compressed KV cache.
 
-**Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the 38 GiB of per-layer embedding tables.
+**Bits per weight** counts the part that sits in GPU memory. **Loaded size** also counts the per-layer embedding tables.
 
-**Which one to pick.** k6 stays closer to the original model, most of all in agent work, and fits well on 1x and 2x DGX Spark. On one RTX PRO 6000, k4 with INT8 activations runs much faster and holds 5.64M tokens of FP8 KV. The 256 GB Mac Studio recipe uses EXLR8 v3 k6 (6-bit routed experts with BF16 dense weights) on tesserax 0.8.24 or newer. The 24 GB Mac mini and 32 GB MacBook Pro recipes use bit272-k4d-small and bit300-small with a 10.56 GB NF4 embedding table; QuantMark scores above are for the full-table weights.
+**Which one to pick.** On one DGX Spark with tesserax 0.8.26 or newer, bit325-k4d with INT8 activations runs much faster and holds 6.29M tokens of FP8 KV while matching 10 of 24 BusinessMark jobs solved. k6 stays closer to the original model and fits well on 2x DGX Spark. On one RTX PRO 6000, k4 with INT8 activations runs fastest and holds 5.64M tokens of FP8 KV. The 256 GB Mac Studio recipe uses EXLR8 v3 k6 (6-bit routed experts with BF16 dense weights) on tesserax 0.8.24 or newer. The 24 GB Mac mini and 32 GB MacBook Pro recipes use bit272-k4d-small and bit300-small with a 10.56 GB NF4 embedding table; QuantMark scores above are for the full-table weights.
 
-**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, and k6 means 6.
+**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. It stores the experts, which are most of the model, in a few bits each. k4 means 4 bits per expert weight, k6 means 6, and bit325-k4d mixes 3.25 bits per routed expert with 4-bit dense weights.
 <!-- weights:end -->
 
 ## Links
